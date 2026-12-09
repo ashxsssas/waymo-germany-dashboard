@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline' blob: https://cdn.tailwindcss.com/3.4.17 https://unpkg.com/lucide@1.43.0/dist/umd/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/ https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/ https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/ https://cdn.jsdelivr.net/npm/plotly.js-dist-min@2.32.0/ https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/ https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://cdn.jsdelivr.net/npm/mathjs@12.4.3/lib/browser/ https://cdn.jsdelivr.net/npm/three@0.160.0/build/ https://cdn.jsdelivr.net/npm/tone@14.9.17/build/ https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/ https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/ https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/ https://cdn.jsdelivr.net/npm/cytoscape@3.34.3/dist/ https://unpkg.com/roughjs@4.6.6/bundled/;style-src 'self' 'unsafe-inline' https://fonts.googleapis.com/css https://fonts.googleapis.com/css2 https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/ https://unpkg.com/leaflet@1.9.4/dist/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/ https://cdn.jsdelivr.net/npm/iconoir@7.12.1/css/;img-src 'self' blob: data: https://unpkg.com/leaflet@1.9.4/dist/images/ https://cdn.jsdelivr.net/npm/heroicons@2.2.0/ https://lh3.googleusercontent.com https://contribution.usercontent.google.com https://lh3.google.com/rd-notebooklm/ https://lh3-dz.googleusercontent.com/notebooklm-qual/ https://lh3-dz.sandbox.google.com/rd-notebooklm-qual/ https://lh3-dy.googleusercontent.com/notebooklm/ https://lh3-dy.sandbox.google.com/rd-notebooklm/;font-src 'self' data: https://fonts.gstatic.com/s/ https://fonts.gstatic.com/l/ https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/fonts/ https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/ https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.46.0/dist/fonts/ https://www.gstatic.com/external_hosted/katex/dist/fonts/;connect-src 'self' https://cdn.jsdelivr.net/npm/us-atlas@3.0.1/ https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/ https://cdn.jsdelivr.net/npm/plotly.js@2.32.0/dist/topojson/;frame-src 'none';media-src 'self' blob: data:;object-src 'none';base-uri 'none';form-action 'none';worker-src 'self' blob:">
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>Waymo Germany Expansion — Executive Market Insight Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --chip-warm-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Dashboard Type Scale */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+      --pill-size: 0.6875rem;
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Header & Section Bars */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--pill-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0.06em;
+    }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 72ch;
+      line-height: 1.4;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .section-sub {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+      max-width: 75ch;
+    }
+
+    /* Market Focus Segmented Control */
+    .market-toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+    }
+    .market-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  color var(--dur-short) var(--ease-in-out),
+                  box-shadow var(--dur-short) var(--ease-in-out);
+    }
+    .market-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .market-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 1px 2px color-mix(in srgb, var(--on-surface) 12%, transparent);
+    }
+
+    /* Figure Cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out);
+    }
+    .figure-card.verdict-card {
+      border-top: 4px solid var(--primary-container);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .figure-card.highlighted-us {
+      border-color: var(--data-1);
+      box-shadow: inset 3px 0 0 var(--data-1);
+    }
+    .figure-card.highlighted-de {
+      border-color: var(--data-2);
+      box-shadow: inset 3px 0 0 var(--data-2);
+    }
+
+    /* Hero Executive Grid: Verdict Left + 4 KPIs Right */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .kpi-values {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .kpi-number {
+      font-family: var(--font-headline);
+      font-size: clamp(1.65rem, 1.4rem + 0.8vw, 2.125rem);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.05;
+      color: var(--on-surface);
+    }
+    .kpi-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .kpi-compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .market-metric-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-in-out);
+    }
+    .market-metric-block.active-us {
+      background: color-mix(in srgb, var(--data-1) 10%, transparent);
+    }
+    .market-metric-block.active-de {
+      background: color-mix(in srgb, var(--data-2) 14%, transparent);
+    }
+    .market-tag {
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .market-tag.us { color: var(--data-1); }
+    .market-tag.de { color: var(--tertiary); }
+    .kpi-context {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+      margin: 0;
+    }
+    .stat-badge {
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      font-weight: 600;
+      padding: 0.125rem 0.375rem;
+      border-radius: var(--badge-radius);
+      background: var(--chip-warm-bg);
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+    .stat-badge.positive {
+      background: color-mix(in srgb, var(--positive) 14%, var(--surface-container-low));
+      color: var(--positive);
+    }
+    .stat-badge.slate {
+      background: color-mix(in srgb, var(--secondary) 12%, var(--surface-container-low));
+      color: var(--secondary);
+    }
+
+    /* Verdict Splits */
+    .verdict-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .verdict-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.15;
+      margin: var(--space-xs) 0;
+    }
+    .verdict-dilemma {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .glocal-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .glocal-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      border-left: 3px solid var(--data-1);
+    }
+    .glocal-box.adapt {
+      border-left-color: var(--data-2);
+    }
+    .glocal-box h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .glocal-box p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .verdict-callout {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    /* Section 1: 2x2 Crossover Visualizer */
+    .crossover-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .metric-switch {
+      display: inline-flex;
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      gap: var(--space-xs);
+    }
+    .metric-btn {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: none;
+      border-radius: var(--rounded);
+      background: transparent;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+    .metric-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .metric-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .chart-wrap {
+      position: relative;
+      min-height: 310px;
+      width: 100%;
+    }
+    .chart-wrap.compact {
+      min-height: 270px;
+    }
+    .tukey-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .tukey-cell {
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tukey-cell .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .tukey-cell .tukey-val {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Stimulus Cards */
+    .stimulus-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .stimulus-card {
+      text-align: left;
+      width: 100%;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stimulus-card:hover {
+      background: var(--surface-container);
+    }
+    .stimulus-card.selected {
+      border-color: var(--outline);
+      box-shadow: inset 4px 0 0 var(--primary-container);
+      background: var(--surface-container-low);
+    }
+    .stimulus-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .stimulus-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .stimulus-quote {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 2px solid var(--outline-variant);
+      margin: var(--space-xs) 0 var(--space-sm);
+      line-height: 1.45;
+    }
+    .stimulus-scores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    /* Section 2: Drivers & Macro Context */
+    .drivers-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .driver-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .driver-item {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+    }
+    .driver-item.focal {
+      background: color-mix(in srgb, var(--positive) 7%, var(--surface-container-low));
+      border-color: var(--positive);
+    }
+    .driver-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .driver-name {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .driver-bar-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin: var(--space-xs) 0;
+    }
+    .driver-bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--badge-radius);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .driver-bar-fill.negative { background: var(--data-4); }
+    .driver-bar-fill.warning { background: var(--data-2); }
+    .driver-bar-fill.positive { background: var(--positive); }
+    .driver-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Macro Table */
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      margin-top: var(--space-md);
+    }
+    .briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--section-rule);
+    }
+    .briefing-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+    .briefing-table tr.us-col-active td:nth-child(2) {
+      background: color-mix(in srgb, var(--data-1) 8%, transparent);
+      font-weight: 600;
+    }
+    .briefing-table tr.de-col-active td:nth-child(3) {
+      background: color-mix(in srgb, var(--data-2) 12%, transparent);
+      font-weight: 600;
+    }
+
+    /* Section 3: Qualitative-to-Quantitative Bridge */
+    .bridge-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .qual-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .qual-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out),
+                  border-color var(--dur-short) var(--ease-in-out);
+    }
+    .qual-btn:hover {
+      background: var(--surface-container);
+    }
+    .qual-btn.active {
+      border-color: var(--secondary);
+      box-shadow: inset 4px 0 0 var(--secondary);
+      background: var(--surface-container-low);
+    }
+    .qual-btn-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .qual-theme {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .qual-excerpt {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .quant-detail-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .scale-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .scale-spec-box {
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .scale-spec-box .mono-k {
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .scale-spec-box .mono-v {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .funnel-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .funnel-step {
+      font-family: var(--font-label);
+      font-size: var(--pill-size);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-radius: var(--badge-radius);
+    }
+    .funnel-step.active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    /* Section 4: Roadmap & Matrix */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .pillar-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-top: 3px solid var(--secondary);
+    }
+    .pillar-card.pillar-gold { border-top-color: var(--data-2); }
+    .pillar-card.pillar-pine { border-top-color: var(--positive); }
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .pillar-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.25;
+    }
+    .pillar-body {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .pillar-kpi {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .matrix-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-pill {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out),
+                  color var(--dur-micro) var(--ease-in-out);
+    }
+    .filter-pill:hover {
+      background: var(--surface-container);
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Aside / Footer */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .source-list {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .icon-inline {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .crossover-grid,
+      .drivers-grid,
+      .bridge-grid {
+        grid-template-columns: 1fr;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+      .kpi-grid,
+      .glocal-split,
+      .tukey-strip,
+      .scale-spec-grid {
+        grid-template-columns: 1fr;
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+      .market-toggle-group {
+        width: 100%;
+      }
+      .market-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+ </head>
+ <body>
+  <main class="page-grid">
+   <!-- HEADER & MARKET FOCUS TOGGLE -->
+   <header>
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="dossier-pill">International Market Insight</span> <span class="dossier-meta">Waymo · US Reference vs. Germany Entry · BBM150 Executive Briefing</span>
+     </div>
+     <div class="market-toggle-group" role="group" aria-label="Focus market perspective">
+      <button type="button" class="market-btn active" id="btn-market-all" onclick="setMarketFocus('all')"> All Markets (US vs. DE) </button> <button type="button" class="market-btn" id="btn-market-us" onclick="setMarketFocus('us')"> United States (Ref) </button> <button type="button" class="market-btn" id="btn-market-de" onclick="setMarketFocus('de')"> Germany (Target) </button>
+     </div>
+    </div>
+    <h1 class="title">Waymo Should Enter Germany with a Glocalised Strategy</h1>
+    <p class="standfirst">Standardise core autonomous safety engineering globally; localise institutional proof (TÜV &amp; Allianz), explicit GDPR sensor controls, and launch pricing to close Germany’s trust and familiarity gap.</p>
+   </header>
+   <!-- TOP-LEFT STRATEGIC VERDICT + 4 CORE EXECUTIVE KPI TILES -->
+   <section aria-label="Executive Verdict and Core KPIs">
+    <div class="hero-grid">
+     <!-- Strategic Verdict (Top-Left Priority) -->
+     <article class="figure-card verdict-card" id="verdict-card">
+      <div>
+       <div class="verdict-header">
+        <span class="dossier-pill">Strategic Verdict</span> <span class="dossier-meta">Decision: Standardise vs. Adapt</span>
+       </div>
+       <h2 class="verdict-title">Glocalised Market Entry for Berlin &amp; Frankfurt</h2>
+       <p class="verdict-dilemma"><strong>The Dilemma:</strong> Waymo’s US success rests on empirical mileage dominance (271.3M rider-only miles; 82% fewer airbag crashes). Expanding into Germany exposes Waymo to a severe <em>liability of foreignness</em>—higher Uncertainty Avoidance (65 vs. 46), strict KBA/AFGBV federal rules, and dense public transit.</p>
+      </div>
+      <div class="glocal-split">
+       <div class="glocal-box">
+        <h4>Standardise (Global Core)</h4>
+        <p>Autonomous SAE L4 software stack, empirical safety benchmarks, operational telemetry, and fleet reliability standards.</p>
+       </div>
+       <div class="glocal-box adapt">
+        <h4>Localise (Germany Launch)</h4>
+        <p>TÜV &amp; Allianz institutional proof, municipal transit partnerships, explicit GDPR cabin privacy disclosures, and trial fare discounts.</p>
+       </div>
+      </div>
+      <div class="verdict-callout" id="verdict-dynamic-note">
+       <strong>Executive Takeaway:</strong> US empirical mileage copy (Ad A) underperforms in Germany (Trust 4.34 vs. 6.25 in US, <em>p</em> = 0.0055). Switching to institutional TÜV/Allianz proof (Ad B) closes the cross-market trust gap (5.00 vs. 4.95, <em>p</em> = 0.9996).
+      </div>
+     </article>
+     <!-- 4 Core KPI Tiles -->
+     <div class="kpi-grid">
+      <!-- KPI 1: Sample Profile & Quality -->
+      <article class="figure-card kpi-card" id="kpi-sample">
+       <div class="kpi-label">
+        <span>01 · Sample Quality</span> <span class="stat-badge positive">52.7% Retention</span>
+       </div>
+       <div class="kpi-values">
+        <span class="kpi-number">N = 29</span> <span class="kpi-unit">clean usable responses (from 55 raw)</span>
+       </div>
+       <div class="kpi-compare">
+        <div class="market-metric-block" data-market="us">
+         <span class="market-tag us">US Reference</span> <strong>n = 15</strong> <span class="kpi-context">Ad A: 4 · Ad B: 11</span>
+        </div>
+        <div class="market-metric-block" data-market="de">
+         <span class="market-tag de">Germany Target</span> <strong>n = 14</strong> <span class="kpi-context">Ad A: 8 · Ad B: 6</span>
+        </div>
+       </div>
+       <p class="kpi-context">Rigorous 5-stage audit: consent, residence, Q14 attention trap, completion &amp; straight-line check.</p>
+      </article>
+      <!-- KPI 2: Adoption Intention -->
+      <article class="figure-card kpi-card" id="kpi-adoption">
+       <div class="kpi-label">
+        <span>02 · Adoption Intention</span> <span class="stat-badge">p = 0.0213 *</span>
+       </div>
+       <div class="kpi-values">
+        <span class="kpi-number">5.36 vs. 4.53</span> <span class="kpi-unit">/ 7.00 scale</span>
+       </div>
+       <div class="kpi-compare">
+        <div class="market-metric-block" data-market="us">
+         <span class="market-tag us">US Mean</span> <strong>5.36 / 7.00</strong> <span class="kpi-context">Ad A: 6.75 · Ad B: 5.06</span>
+        </div>
+        <div class="market-metric-block" data-market="de">
+         <span class="market-tag de">Germany Mean</span> <strong>4.53 / 7.00</strong> <span class="kpi-context">Ad A: 4.67 · Ad B: 4.39</span>
+        </div>
+       </div>
+       <p class="kpi-context">Country main effect F(1, 25) = 6.038; baseline German propensity to book is significantly lower (−0.83).</p>
+      </article>
+      <!-- KPI 3: Prior Brand Familiarity -->
+      <article class="figure-card kpi-card" id="kpi-familiarity">
+       <div class="kpi-label">
+        <span>03 · Brand Familiarity</span> <span class="stat-badge positive">β̂ = +0.4535 **</span>
+       </div>
+       <div class="kpi-values">
+        <span class="kpi-number">4.20 vs. 3.38</span> <span class="kpi-unit">/ 7.00 (d = 0.44)</span>
+       </div>
+       <div class="kpi-compare">
+        <div class="market-metric-block" data-market="us">
+         <span class="market-tag us">US Mean</span> <strong>4.20 / 7.00</strong> <span class="kpi-context">High media exposure</span>
+        </div>
+        <div class="market-metric-block" data-market="de">
+         <span class="market-tag de">Germany Mean</span> <strong>3.38 / 7.00</strong> <span class="kpi-context">Low local awareness</span>
+        </div>
+       </div>
+       <p class="kpi-context">Top regression driver (p = 0.0034); pre-launch awareness is required before commercial rollout.</p>
+      </article>
+      <!-- KPI 4: Experimental Crossover Interaction -->
+      <article class="figure-card kpi-card" id="kpi-crossover">
+       <div class="kpi-label">
+        <span>04 · Crossover ANOVA</span> <span class="stat-badge">p = 0.0074 **</span>
+       </div>
+       <div class="kpi-values">
+        <span class="kpi-number">F = 8.496</span> <span class="kpi-unit">Condition × Country</span>
+       </div>
+       <div class="kpi-compare">
+        <div class="market-metric-block" data-market="us">
+         <span class="market-tag us">US Optimal: Ad A</span> <strong>6.25 vs. 4.95</strong> <span class="kpi-context">+1.30 empirical lift</span>
+        </div>
+        <div class="market-metric-block" data-market="de">
+         <span class="market-tag de">DE Optimal: Ad B</span> <strong>5.00 vs. 4.34</strong> <span class="kpi-context">+0.66 institutional lift</span>
+        </div>
+       </div>
+       <p class="kpi-context">Trust signal effectiveness reverses across borders; Ad B eliminates the US–Germany trust deficit.</p>
+      </article>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 01: 2x2 EXPERIMENTAL A/B TESTING VISUALIZER -->
+   <section aria-labelledby="sec1-heading">
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="index-num">01</span> <span class="dossier-meta">2×2 Between-Subjects Experiment · Condition × Country</span>
+     </div>
+     <span class="dossier-meta">Qualtrics 1:1 Randomiser · Manipulation Check Post-Outcome</span>
+    </div>
+    <h2 class="section-heading" id="sec1-heading">Trust Signals Reverse Across Markets: Institutional Proof Closes Germany’s Gap</h2>
+    <p class="section-sub">In the US, empirical mileage statistics (Ad A) maximise both Trust and Adoption. In Germany, empirical bragging triggers skepticism—whereas TÜV certification and Allianz liability backing (Ad B) elevate Trust to match the US level.</p>
+    <div class="crossover-grid">
+     <!-- Left: Interactive Crossover Chart -->
+     <div class="figure-card">
+      <div class="chart-header">
+       <div>
+        <h3 class="chart-title" id="crossover-chart-title">Mean Trust Score by Ad Appeal &amp; Market (1–7 Scale)</h3>
+        <p class="chart-subtitle" id="crossover-chart-sub">2×2 Factorial ANOVA: Condition × Country F(1, 25) = 8.496, p = 0.0074**</p>
+       </div>
+       <div class="metric-switch" role="group" aria-label="Select outcome metric for crossover chart">
+        <button type="button" class="metric-btn active" id="btn-metric-trust" onclick="setExperimentMetric('trust')"> Trust Score (Q10) </button> <button type="button" class="metric-btn" id="btn-metric-adopt" onclick="setExperimentMetric('adopt')"> Adoption (Q11) </button>
+       </div>
+      </div>
+      <div class="chart-wrap">
+       <canvas id="crossoverChart" aria-label="2x2 Experimental Crossover Interaction Chart" width="641" height="310" style="display: block; box-sizing: border-box; height: 310px; width: 641.3px;"></canvas>
+      </div>
+      <div class="tukey-strip" id="tukey-strip">
+       <div class="tukey-cell">
+        <span class="mono-label">TukeyHSD · Ad A (US − DE)</span> <span class="tukey-val">+1.91 pts (p = 0.0055**)</span>
+       </div>
+       <div class="tukey-cell">
+        <span class="mono-label">TukeyHSD · Ad B (US − DE)</span> <span class="tukey-val">−0.05 pts (p = 0.9996)</span>
+       </div>
+       <div class="tukey-cell">
+        <span class="mono-label">German Ad B Lift (B − A)</span> <span class="tukey-val">+0.66 pts (4.34 → 5.00)</span>
+       </div>
+      </div>
+     </div>
+     <!-- Right: Stimulus Inspector Cards -->
+     <div class="stimulus-stack">
+      <button type="button" class="stimulus-card selected" id="stim-card-a" onclick="selectStimulus('A')"> 
+       <div class="stimulus-top">
+        <span class="dossier-pill">Condition A · n = 12</span> <span class="stat-badge slate">Best in US</span>
+       </div> 
+       <h3 class="stimulus-title">Empirical Safety &amp; Mileage Appeal</h3> 
+       <div class="stimulus-quote">“84% crash reduction over 20M+ commercial miles — proven autonomous algorithmic precision.”</div> 
+       <div class="stimulus-scores">
+        <span>US Trust: <strong>6.25</strong> (Adopt: 6.75)</span> <span>DE Trust: <strong>4.34</strong> (Adopt: 4.67)</span>
+       </div> 
+      </button> <button type="button" class="stimulus-card" id="stim-card-b" onclick="selectStimulus('B')"> 
+       <div class="stimulus-top">
+        <span class="dossier-pill">Condition B · n = 17</span> <span class="stat-badge positive">Best in Germany</span>
+       </div> 
+       <h3 class="stimulus-title">Institutional Certification &amp; Liability Appeal</h3> 
+       <div class="stimulus-quote">“TÜV certification, Allianz passenger liability guarantee, 24/7 human support, and full GDPR / EU AI Act compliance.”</div> 
+       <div class="stimulus-scores">
+        <span>US Trust: <strong>4.95</strong> (Adopt: 5.06)</span> <span>DE Trust: <strong>5.00</strong> (Adopt: 4.39)</span>
+       </div> 
+      </button>
+      <div class="aside-box" id="stimulus-detail-box">
+       <span class="dossier-meta">Selected Stimulus Insight</span>
+       <p class="kpi-context" id="stimulus-detail-text" style="margin-top: var(--space-xs);"><strong>Condition A (Empirical)</strong> thrives among US commuters (6.25 Trust) accustomed to Silicon Valley benchmarks, but produces a statistically significant 1.91-point Trust deficit in Germany (4.34, Tukey p_adj = 0.0055).</p>
+      </div>
+     </div>
+    </div>
+   </section>
+   <!-- SECTION 02: ECONOMETRIC DRIVERS & SECONDARY MACRO BENCHMARKS -->
+   <section aria-labelledby="sec2-heading">
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="index-num">02</span> <span class="dossier-meta">Primary Regression Drivers &amp; Secondary Macro Context</span>
+     </div>
+     <span class="dossier-meta">World Bank 2025 · Hofstede · KBA/AFGBV · Deloitte 2025</span>
+    </div>
+    <h2 class="section-heading" id="sec2-heading">Brand Familiarity Drives Adoption (+0.4535), While Institutional &amp; Economic Gaps Constrain Germany</h2>
+    <p class="section-sub">Combining primary survey econometrics with PESTLE and CAGE macro indicators shows why Germany cannot be treated as a copy-paste US market: lower familiarity, higher uncertainty avoidance, strict vehicle caps, and lower per-capita income all require local adaptation.</p>
+    <div class="drivers-grid">
+     <!-- Left: Regression & Psychometric Predictors -->
+     <article class="figure-card">
+      <div class="chart-header">
+       <div>
+        <h3 class="chart-title">Econometric &amp; Psychometric Drivers of Market Readiness</h3>
+        <p class="chart-subtitle">Multiple Linear Regression &amp; Cross-National Covariates (N = 29 Clean Sample)</p>
+       </div>
+      </div>
+      <div class="driver-list">
+       <div class="driver-item focal">
+        <div class="driver-head">
+         <span class="driver-name">Prior Brand Familiarity (Q6 · BrandFam_Score)</span> <span class="stat-badge positive">β̂ = +0.4535 · p = 0.0034**</span>
+        </div>
+        <div class="driver-bar-track" aria-hidden="true">
+         <div class="driver-bar-fill positive" style="width: 82%;"></div>
+        </div>
+        <p class="driver-desc">Strongest positive predictor in the regression model. Every 1-point lift in familiarity increases predicted adoption by +0.45 points; Germany currently trails the US by 0.82 points (3.38 vs. 4.20, d = 0.44).</p>
+       </div>
+       <div class="driver-item">
+        <div class="driver-head">
+         <span class="driver-name">Uncertainty Avoidance (Q15 · CVSCALE UAI_Score)</span> <span class="stat-badge">Hofstede DE 65 vs. US 46</span>
+        </div>
+        <div class="driver-bar-track" aria-hidden="true">
+         <div class="driver-bar-fill warning" style="width: 68%;"></div>
+        </div>
+        <p class="driver-desc">Measures demand for formal rules, detailed safety protocols, and defined legal liability. Explains why German commuters reward Condition B’s TÜV and Allianz framing over algorithmic claims.</p>
+       </div>
+       <div class="driver-item">
+        <div class="driver-head">
+         <span class="driver-name">Data Privacy Concerns (Q16 · IUIPC Privacy_Score)</span> <span class="stat-badge">Surveillance Barrier · GDPR</span>
+        </div>
+        <div class="driver-bar-track" aria-hidden="true">
+         <div class="driver-bar-fill negative" style="width: 60%;"></div>
+        </div>
+        <p class="driver-desc">Captures apprehension over continuous in-cabin audio/video recording, GPS location history, third-party data sharing, and cyber risks—critical under strict EU GDPR enforcement.</p>
+       </div>
+       <div class="driver-item">
+        <div class="driver-head">
+         <span class="driver-name">Modal Price Sensitivity &amp; OEM Heritage (Q17–Q18)</span> <span class="stat-badge slate">GDP/Capita −32.8% in DE</span>
+        </div>
+        <div class="driver-bar-track" aria-hidden="true">
+         <div class="driver-bar-fill" style="width: 54%;"></div>
+        </div>
+        <p class="driver-desc">Discrete choice trade-off vs. human Uber/taxi (3-min pickup constant) plus legacy automaker trust (BMW, Mercedes-Benz vs. Silicon Valley tech) amid dense, subsidised German urban transit.</p>
+       </div>
+      </div>
+     </article>
+     <!-- Right: Secondary Macro Comparison Chart + Table -->
+     <article class="figure-card">
+      <div class="chart-header">
+       <div>
+        <h3 class="chart-title">US vs. Germany Macro &amp; Cultural Benchmark Profile</h3>
+        <p class="chart-subtitle">Secondary Country Indicators Paired with Primary Survey Means</p>
+       </div>
+      </div>
+      <div class="chart-wrap compact">
+       <canvas id="macroChart" aria-label="US versus Germany Benchmark Comparison Chart" width="559" height="270" style="display: block; box-sizing: border-box; height: 270px; width: 559.4px;"></canvas>
+      </div>
+      <table class="briefing-table" id="macro-table">
+       <thead>
+        <tr>
+         <th>Dimension (Source)</th>
+         <th>United States</th>
+         <th>Germany</th>
+        </tr>
+       </thead>
+       <tbody>
+        <tr>
+         <td>GDP per Capita (World Bank, 2025)</td>
+         <td>US$90,026.5</td>
+         <td>US$60,496.4</td>
+        </tr>
+        <tr>
+         <td>Uncertainty Avoidance (Hofstede)</td>
+         <td>46 (Low–Mod)</td>
+         <td>65 (High)</td>
+        </tr>
+        <tr>
+         <td>AI in Cars Distrust (Deloitte, 2025)</td>
+         <td>26%</td>
+         <td>25%</td>
+        </tr>
+        <tr>
+         <td>Regulatory Regime (KBA / State)</td>
+         <td>State-level permits</td>
+         <td>Federal KBA SAE L4 (250/type/yr cap)</td>
+        </tr>
+       </tbody>
+      </table>
+     </article>
+    </div>
+   </section>
+   <!-- SECTION 03: QUALITATIVE-TO-QUANTITATIVE METHODOLOGY BRIDGE -->
+   <section aria-labelledby="sec3-heading">
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="index-num">03</span> <span class="dossier-meta">Mixed-Methods Research Bridge · Phase 1 Interviews → Phase 2 Survey</span>
+     </div>
+     <span class="dossier-meta">Select a qualitative theme to inspect survey operationalisation</span>
+    </div>
+    <h2 class="section-heading" id="sec3-heading">Qualitative Depth Interviews Directly Shaped Cross-Cultural Survey Scales</h2>
+    <p class="section-sub">Four to six semi-structured interviews across US and German commuters uncovered the mental models and institutional anxieties that were translated into validated multi-item scales in the Qualtrics 7-stage funnel.</p>
+    <div class="bridge-grid">
+     <div class="qual-list" role="tablist" aria-label="Qualitative themes">
+      <button type="button" class="qual-btn active" id="qual-btn-0" onclick="selectBridgeTheme(0)"> 
+       <div class="qual-btn-top">
+        <span class="qual-theme">01 · Institutional &amp; Liability Prerequisites</span> <span class="stat-badge">German Interview 3</span>
+       </div> 
+       <p class="qual-excerpt">“Autonomous tech is intriguing, but national bodies like TÜV and insurer backing like Allianz are indispensable prerequisites for trust.”</p> 
+      </button> <button type="button" class="qual-btn" id="qual-btn-1" onclick="selectBridgeTheme(1)"> 
+       <div class="qual-btn-top">
+        <span class="qual-theme">02 · German OEM Pedigree vs. Silicon Valley Tech</span> <span class="stat-badge">German Interview 2 (Berlin)</span>
+       </div> 
+       <p class="qual-excerpt">Legacy automakers (BMW, Mercedes-Benz) are perceived to possess superior mechanical build quality and crash-test heritage over Alphabet/Google.</p> 
+      </button> <button type="button" class="qual-btn" id="qual-btn-2" onclick="selectBridgeTheme(2)"> 
+       <div class="qual-btn-top">
+        <span class="qual-theme">03 · In-Cabin Surveillance &amp; GDPR Anxiety</span> <span class="stat-badge">Cross-Market Theme</span>
+       </div> 
+       <p class="qual-excerpt">Skepticism toward continuous interior cameras/microphones, GPS location tracking, and third-party commercial data sharing.</p> 
+      </button> <button type="button" class="qual-btn" id="qual-btn-3" onclick="selectBridgeTheme(3)"> 
+       <div class="qual-btn-top">
+        <span class="qual-theme">04 · Transit Complementarity &amp; Pricing Trade-Offs</span> <span class="stat-badge">DE Weekday Commute Pattern</span>
+       </div> 
+       <p class="qual-excerpt">Commuters rely on public transport on weekdays and taxis on weekends; willingness to substitute human drivers depends on fare parity.</p> 
+      </button>
+     </div>
+     <!-- Quantitative Scale Operationalisation Card -->
+     <article class="quant-detail-card" id="quant-detail-card">
+      <div class="dossier-bar-left" style="margin-bottom: var(--space-sm);">
+       <span class="dossier-pill" id="bridge-pill">Phase 2 Operationalisation</span> <span class="dossier-meta" id="bridge-qids">Q15_1–Q15_4 · Q10_1–Q10_4 · Condition B</span>
+      </div>
+      <h3 class="section-heading" id="bridge-title" style="font-size: var(--subhead-size);">Uncertainty Avoidance (CVSCALE) &amp; Trust in Waymo</h3>
+      <p class="section-sub" id="bridge-desc" style="margin-bottom: var(--space-md);">Translated the demand for formal rules, step-by-step safety instructions, and defined liability into a 4-item 7-point Likert scale alongside Condition B’s TÜV/Allianz experimental stimulus.</p>
+      <div class="scale-spec-grid">
+       <div class="scale-spec-box">
+        <span class="mono-k">Academic Source</span> <span class="mono-v" id="bridge-source">Yoo, Donthu &amp; Lenartowicz (2011); Mayer et al. (1995)</span>
+       </div>
+       <div class="scale-spec-box">
+        <span class="mono-k">Scale Format</span> <span class="mono-v" id="bridge-format">4-Item, 7-Point Likert (1 = Strongly disagree to 7 = Strongly agree)</span>
+       </div>
+       <div class="scale-spec-box">
+        <span class="mono-k">Analytical Role</span> <span class="mono-v" id="bridge-role">Cultural risk-aversion covariate &amp; 2×2 ANOVA Trust outcome</span>
+       </div>
+       <div class="scale-spec-box">
+        <span class="mono-k">Empirical Finding</span> <span class="mono-v" id="bridge-finding">Crossover interaction p = 0.0074; Ad B lifts German Trust to 5.00</span>
+       </div>
+      </div>
+      <div>
+       <span class="dossier-meta">7-Stage Qualtrics Funnel Position</span>
+       <div class="funnel-strip" id="funnel-strip">
+        <span class="funnel-step">1. Consent (Q2)</span> <span class="funnel-step">2. Screeners (Q3–Q5)</span> <span class="funnel-step">3. Familiarity (Q6)</span> <span class="funnel-step active">4. A/B Stimulus</span> <span class="funnel-step active">5. Trust &amp; Adopt (Q10–12)</span> <span class="funnel-step">6. Checks (Q13–14)</span> <span class="funnel-step active">7. UAI/Privacy/Price (Q15–20)</span>
+       </div>
+      </div>
+     </article>
+    </div>
+   </section>
+   <!-- SECTION 04: ACTIONABLE INTERNATIONAL MARKETING STRATEGY ROADMAP -->
+   <section aria-labelledby="sec4-heading">
+    <div class="dossier-bar">
+     <div class="dossier-bar-left">
+      <span class="index-num">04</span> <span class="dossier-meta">Actionable Recommendations · German Market Entry Roadmap</span>
+     </div>
+     <span class="dossier-meta">Evidence-Grounded Execution Plan</span>
+    </div>
+    <h2 class="section-heading" id="sec4-heading">Three Execution Pillars for Waymo’s German Launch</h2>
+    <p class="section-sub">Translate empirical findings into commercial execution by anchoring communications in local institutional legitimacy, closing the pre-launch awareness gap, and de-risking privacy and fare adoption.</p>
+    <div class="pillars-grid">
+     <article class="figure-card pillar-card">
+      <div class="pillar-top">
+       <span class="index-num">PILLAR 01</span> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" class="lucide lucide-shield-check icon-inline" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+      </div>
+      <h3 class="pillar-title">Lead with TÜV &amp; Allianz Guarantees</h3>
+      <p class="pillar-body">Retire US-style mileage bragging in German launch campaigns. Foreground federal KBA/AFGBV type approval, independent TÜV safety certification, Allianz passenger liability coverage, and 24/7 human remote supervision.</p>
+      <div class="pillar-kpi">Evidence: Ad B lifts DE Trust to 5.00 vs. 4.34 (gap vs. US closed, p = 0.9996)</div>
+     </article>
+     <article class="figure-card pillar-card pillar-gold">
+      <div class="pillar-top">
+       <span class="index-num">PILLAR 02</span> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="train-front" class="lucide lucide-train-front icon-inline" aria-hidden="true"><path d="M8 3.1V7a4 4 0 0 0 8 0V3.1"></path><path d="m9 15-1-1"></path><path d="m15 15 1-1"></path><path d="M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z"></path><path d="m8 19-2 3"></path><path d="m16 19 2 3"></path></svg>
+      </div>
+      <h3 class="pillar-title">Build Familiarity via Municipal Transit Partnerships</h3>
+      <p class="pillar-body">Close the familiarity deficit prior to paid service launch through co-branded pilots with Berlin and Frankfurt municipal transit authorities, positioning Waymo as a certified first/last-mile public transit complement—and partnering with German OEMs where possible.</p>
+      <div class="pillar-kpi">Evidence: Familiarity is #1 positive driver (β̂ = +0.4535, p = 0.0034; DE 3.38 vs. US 4.20)</div>
+     </article>
+     <article class="figure-card pillar-card pillar-pine">
+      <div class="pillar-top">
+       <span class="index-num">PILLAR 03</span> <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" class="lucide lucide-lock icon-inline" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      </div>
+      <h3 class="pillar-title">Explicit GDPR Sensor Transparency &amp; Trial Fare Discounts</h3>
+      <p class="pillar-body">Publish clear passenger dashboards detailing in-cabin camera/mic retention, anonymised trip telemetry, and EU GDPR/AI Act rights. Pair launch with introductory fare discounts to offset lower GDP per capita and AI skepticism.</p>
+      <div class="pillar-kpi">Evidence: IUIPC Privacy &amp; Q18 price sensitivity barriers; DE GDP/capita −32.8% vs. US</div>
+     </article>
+    </div>
+    <!-- Standardise vs Localise Matrix -->
+    <div class="figure-card">
+     <div class="matrix-controls">
+      <div>
+       <h3 class="chart-title">Standardisation vs. Localisation Decision Matrix</h3>
+       <p class="chart-subtitle">Filter operational dimensions across global core vs. German market adaptation</p>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter strategy matrix">
+       <button type="button" class="filter-pill active" id="filter-all" onclick="filterStrategyMatrix('all')">All Dimensions</button> <button type="button" class="filter-pill" id="filter-standard" onclick="filterStrategyMatrix('standard')">Standardise (Global)</button> <button type="button" class="filter-pill" id="filter-local" onclick="filterStrategyMatrix('local')">Localise (Germany)</button>
+      </div>
+     </div>
+     <table class="briefing-table" id="strategy-table">
+      <thead>
+       <tr>
+        <th>Strategic Dimension</th>
+        <th>Approach</th>
+        <th>Global Core (US Reference)</th>
+        <th>Germany Adaptation (Berlin / Frankfurt)</th>
+       </tr>
+      </thead>
+      <tbody id="strategy-tbody">
+       <tr data-mode="standard">
+        <td><strong>Autonomous Engineering &amp; Safety</strong></td>
+        <td><span class="stat-badge slate">Standardise</span></td>
+        <td>SAE Level 4 driverless stack, 271.3M rider-only miles, 82% airbag / 95% serious-injury crash reduction</td>
+        <td>Identical core autonomous driving architecture and global safety telemetry benchmarks</td>
+       </tr>
+       <tr data-mode="local">
+        <td><strong>Primary Trust Signals</strong></td>
+        <td><span class="stat-badge">Localise</span></td>
+        <td>Empirical safety &amp; mileage track record (Ad A: Trust 6.25, Adopt 6.75)</td>
+        <td>TÜV certification, Allianz liability guarantee, 24/7 human support, KBA/AFGBV compliance (Ad B: Trust 5.00)</td>
+       </tr>
+       <tr data-mode="local">
+        <td><strong>Ecosystem &amp; Governance</strong></td>
+        <td><span class="stat-badge">Localise</span></td>
+        <td>Commercial scale driven by tech-led convenience and state-level permits</td>
+        <td>Municipal transport authority integration, external Technical Supervisor, 250 vehicles/type cap management</td>
+       </tr>
+       <tr data-mode="local">
+        <td><strong>Privacy &amp; Passenger Data</strong></td>
+        <td><span class="stat-badge">Localise</span></td>
+        <td>Standard emphasis on exterior/interior safety sensors and rider comfort</td>
+        <td>Explicit GDPR &amp; EU AI Act transparency on in-cabin audio/video, GPS logs, and passenger data control</td>
+       </tr>
+       <tr data-mode="local">
+        <td><strong>Pricing &amp; Early Adoption</strong></td>
+        <td><span class="stat-badge">Localise</span></td>
+        <td>Standard competitive ride-hailing market pricing</td>
+        <td>Introductory trial incentives and fare discounts to overcome AI distrust (25%) and low brand familiarity (3.38)</td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+   <!-- FOOTER / SOURCES & METHODOLOGY -->
+   <footer class="aside-box">
+    <span class="dossier-pill">Methodology &amp; Sources</span>
+    <p class="source-list"><strong>Primary Data:</strong> BBM150 Cross-National Qualtrics Survey Experiment (N = 29 cleaned from 55 raw responses; US n = 15, DE n = 14; 2×2 ANOVA &amp; OLS regression in R) and Phase 1 Semi-Structured Depth Interviews (US &amp; German urban commuters).
+     <br>
+     <strong>Secondary Data &amp; Frameworks:</strong> Waymo Safety Impact Benchmarks (2026); World Bank GDP per Capita Indicators (2025); Hofstede Cultural Dimensions (UAI: US 46 vs. DE 65); Kraftfahrt-Bundesamt (KBA) / AFGBV SAE Level 4 Ordinance; Deloitte Global Automotive Consumer Study (2025); Zaheer (1995) Liability of Foreignness; Ghemawat (2001) CAGE Distance Framework.</p>
+   </footer>
+  </main>
+  <script>
+    // Read CSS custom properties so Chart.js strictly uses design system tokens
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // Verified Experiment & Macro Datasets
+    const EXPERIMENT_DATA = {
+      trust: {
+        title: `Mean Trust Score by Ad Appeal & Market (1–7 Scale)`,
+        subtitle: `2×2 Factorial ANOVA: Condition × Country F(1, 25) = 8.496, p = 0.0074**`,
+        yMin: 3.5,
+        yMax: 7.0,
+        us: [6.25, 4.95],
+        de: [4.34, 5.00],
+        tukey: [
+          { label: `TukeyHSD · Ad A (US − DE)`, val: `+1.91 pts (p = 0.0055**)` },
+          { label: `TukeyHSD · Ad B (US − DE)`, val: `−0.05 pts (p = 0.9996)` },
+          { label: `German Ad B Lift (B − A)`, val: `+0.66 pts (4.34 → 5.00)` }
+        ]
+      },
+      adopt: {
+        title: `Mean Adoption Intention by Ad Appeal & Market (1–7 Scale)`,
+        subtitle: `2×2 Factorial ANOVA: Country Main Effect F(1, 25) = 6.038, p = 0.0213* (US 5.36 vs. DE 4.53)`,
+        yMin: 3.5,
+        yMax: 7.0,
+        us: [6.75, 5.06],
+        de: [4.67, 4.39],
+        tukey: [
+          { label: `Country Main Effect`, val: `US 5.36 vs. DE 4.53 (p = 0.0213*)` },
+          { label: `US Ad A vs. Ad B`, val: `6.75 vs. 5.06 (−1.69 gap)` },
+          { label: `Germany Ad A vs. Ad B`, val: `4.67 vs. 4.39 (−0.28 gap)` }
+        ]
+      }
+    };
+
+    const STIMULUS_NOTES = {
+      A: `<strong>Condition A (Empirical Mileage Appeal)</strong> thrives among US commuters (Trust 6.25, Adoption 6.75) accustomed to Silicon Valley benchmarks, but produces a statistically significant 1.91-point Trust deficit in Germany (4.34, Tukey p_adj = 0.0055).`,
+      B: `<strong>Condition B (Institutional TÜV &amp; Allianz Appeal)</strong> lifts German Trust from 4.34 to 5.00 (+0.66) and eliminates the US–Germany Trust gap entirely (4.95 vs. 5.00, Tukey p_adj = 0.9996), proving institutional framing neutralises German skepticism.`
+    };
+
+    const BRIDGE_THEMES = [
+      {
+        pill: `Phase 2 Operationalisation · Institutional Trust`,
+        qids: `Q15_1–Q15_4 · Q10_1–Q10_4 · Condition B`,
+        title: `Uncertainty Avoidance (CVSCALE) & Trust in Waymo`,
+        desc: `Translated German commuters' insistence on formal rules, detailed safety procedures, and defined liability into a 4-item 7-point Likert scale alongside Condition B’s TÜV and Allianz experimental stimulus.`,
+        source: `Yoo, Donthu & Lenartowicz (2011); Mayer et al. (1995); Gefen et al. (2003)`,
+        format: `4-Item, 7-Point Likert (1 = Strongly disagree to 7 = Strongly agree)`,
+        role: `Cultural risk-aversion covariate & primary cognitive Trust DV`,
+        finding: `Crossover interaction p = 0.0074; Ad B lifts German Trust to 5.00`,
+        funnelActive: [3, 4, 6]
+      },
+      {
+        pill: `Phase 2 Operationalisation · OEM Heritage & Brand Equity`,
+        qids: `Q17_1–Q17_2 · Q6_1–Q6_3`,
+        title: `Automotive Heritage Trust & Prior Brand Familiarity`,
+        desc: `Captured Berlin interviewees' preference for legacy German automakers (BMW, Mercedes-Benz) over US tech giants and measured baseline Waymo awareness prior to ad exposure.`,
+        source: `Phase 1 Qualitative Grounding; Simonin & Ruth (1998); Ha & Perks (2005)`,
+        format: `2-Item Heritage + 3-Item Familiarity (7-Point Likert)`,
+        role: `Institutional legitimacy measure & top positive regression driver`,
+        finding: `BrandFam β̂ = +0.4535 (p = 0.0034); DE trails US 3.38 vs. 4.20`,
+        funnelActive: [2, 6]
+      },
+      {
+        pill: `Phase 2 Operationalisation · Surveillance Barrier`,
+        qids: `Q16_1–Q16_4`,
+        title: `Internet Users’ Information Privacy Concerns (IUIPC)`,
+        desc: `Operationalised passenger discomfort with continuous in-cabin audio/video recording, commercial GPS location tracking, third-party data sharing, and cyber hacking risks.`,
+        source: `Malhotra, Kim & Agarwal (2004) IUIPC Scale`,
+        format: `4-Item, 7-Point Likert (1 = Strongly disagree to 7 = Strongly agree)`,
+        role: `Surveillance barrier predictor informing GDPR localisation`,
+        finding: `Supports mandatory GDPR & EU AI Act sensor transparency pillar`,
+        funnelActive: [6]
+      },
+      {
+        pill: `Phase 2 Operationalisation · Transit & Fare Choice`,
+        qids: `Q18 · Q11_1–Q11_3 · Q5 · Q19`,
+        title: `Modal Price Sensitivity & UTAUT2 Adoption Intention`,
+        desc: `Paired a 5-option discrete pricing choice against human-driven Uber/taxis (holding a 3-minute pickup constant) with UTAUT2 usage, 6-month booking, and peer recommendation items.`,
+        source: `Venkatesh, Thong & Xu (2012) UTAUT2; Discrete Choice Framing`,
+        format: `5-Point Discrete Fare Trade-off + 3-Item 7-Point Likert`,
+        role: `Primary behavioural DV (Adopt_Score) & fare elasticity check`,
+        finding: `Germany Adoption Intention lags US (4.53 vs. 5.36, p = 0.0213)`,
+        funnelActive: [1, 4, 6]
+      }
+    ];
+
+    let currentMarket = `all`;
+    let currentMetric = `trust`;
+    let crossoverChart = null;
+    let macroChart = null;
+
+    function initCharts() {
+      const data1 = getToken('--data-1');
+      const data2 = getToken('--data-2');
+      const dataContext = getToken('--data-context');
+      const ink = getToken('--on-surface');
+      const muted = getToken('--on-surface-variant');
+      const gridColor = getToken('--outline-variant');
+      const labelFont = getToken('--font-label');
+
+      // 1. Crossover Interaction Chart
+      const crossCanvas = document.getElementById('crossoverChart');
+      if (crossCanvas) {
+        const ctx = crossCanvas.getContext('2d');
+        crossoverChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: [`Condition A: Empirical Mileage`, `Condition B: Institutional TÜV/Allianz`],
+            datasets: [
+              {
+                label: `United States (Reference, n=15)`,
+                data: EXPERIMENT_DATA.trust.us,
+                borderColor: data1,
+                backgroundColor: data1,
+                borderWidth: 3,
+                pointRadius: 7,
+                pointHoverRadius: 9,
+                tension: 0
+              },
+              {
+                label: `Germany (Target, n=14)`,
+                data: EXPERIMENT_DATA.trust.de,
+                borderColor: data2,
+                backgroundColor: data2,
+                borderWidth: 3,
+                pointRadius: 7,
+                pointHoverRadius: 9,
+                tension: 0
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'top',
+                align: 'start',
+                labels: {
+                  color: ink,
+                  usePointStyle: true,
+                  boxWidth: 10,
+                  font: { family: labelFont, size: 12, weight: '600' }
+                }
+              },
+              tooltip: {
+                backgroundColor: ink,
+                titleFont: { family: labelFont, size: 12 },
+                bodyFont: { family: labelFont, size: 12 },
+                padding: 10,
+                callbacks: {
+                  label: function(context) {
+                    return `${context.dataset.label}: ${context.parsed.y.toFixed(2)} / 7.00`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                border: { color: ink },
+                ticks: {
+                  color: ink,
+                  font: { family: labelFont, size: 11, weight: '600' }
+                }
+              },
+              y: {
+                min: 3.5,
+                max: 7.0,
+                grid: { color: gridColor },
+                border: { display: false },
+                title: {
+                  display: true,
+                  text: `Mean Score (1–7 Scale)`,
+                  color: muted,
+                  font: { family: labelFont, size: 11 }
+                },
+                ticks: {
+                  stepSize: 0.5,
+                  color: muted,
+                  font: { family: labelFont, size: 11 }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // 2. Macro & Primary Benchmark Comparison Chart
+      const macroCanvas = document.getElementById('macroChart');
+      if (macroCanvas) {
+        const ctxM = macroCanvas.getContext('2d');
+        macroChart = new Chart(ctxM, {
+          type: 'bar',
+          data: {
+            labels: [
+              `Brand Familiarity (×10/7)`,
+              `Adoption Intention (×10/7)`,
+              `Uncertainty Avoidance (/100)`,
+              `GDP per Capita ($k)`
+            ],
+            datasets: [
+              {
+                label: `United States`,
+                data: [60.0, 76.6, 46.0, 90.0],
+                backgroundColor: data1,
+                borderRadius: 3,
+                barPercentage: 0.72
+              },
+              {
+                label: `Germany`,
+                data: [48.3, 64.7, 65.0, 60.5],
+                backgroundColor: data2,
+                borderRadius: 3,
+                barPercentage: 0.72
+              }
+            ]
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'top',
+                align: 'start',
+                labels: {
+                  color: ink,
+                  boxWidth: 12,
+                  font: { family: labelFont, size: 12, weight: '600' }
+                }
+              },
+              tooltip: {
+                backgroundColor: ink,
+                titleFont: { family: labelFont, size: 12 },
+                bodyFont: { family: labelFont, size: 12 },
+                callbacks: {
+                  label: function(ctx) {
+                    const idx = ctx.dataIndex;
+                    const rawMap = [
+                      [`4.20 / 7.00`, `3.38 / 7.00`],
+                      [`5.36 / 7.00`, `4.53 / 7.00`],
+                      [`46 / 100`, `65 / 100`],
+                      [`US$90,026.5`, `US$60,496.4`]
+                    ];
+                    const actual = rawMap[idx][ctx.datasetIndex];
+                    return `${ctx.dataset.label}: ${actual}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                min: 0,
+                max: 100,
+                grid: { color: gridColor },
+                border: { display: false },
+                ticks: {
+                  color: muted,
+                  font: { family: labelFont, size: 11 }
+                }
+              },
+              y: {
+                grid: { display: false },
+                border: { color: ink },
+                ticks: {
+                  color: ink,
+                  font: { family: labelFont, size: 11, weight: '500' }
+                }
+              }
+            }
+          }
+        });
+      }
+      void dataContext;
+    }
+
+    function setMarketFocus(market) {
+      currentMarket = market;
+
+      const btnAll = document.getElementById('btn-market-all');
+      const btnUs = document.getElementById('btn-market-us');
+      const btnDe = document.getElementById('btn-market-de');
+      if (btnAll) btnAll.classList.toggle('active', market === 'all');
+      if (btnUs) btnUs.classList.toggle('active', market === 'us');
+      if (btnDe) btnDe.classList.toggle('active', market === 'de');
+
+      // Highlight market blocks inside KPI tiles
+      const blocks = document.querySelectorAll('.market-metric-block');
+      blocks.forEach(function(el) {
+        const m = el.getAttribute('data-market');
+        el.classList.toggle('active-us', market === 'us' && m === 'us');
+        el.classList.toggle('active-de', market === 'de' && m === 'de');
+      });
+
+      // Update Verdict card border and contextual note
+      const verdictCard = document.getElementById('verdict-card');
+      const verdictNote = document.getElementById('verdict-dynamic-note');
+      if (verdictCard) {
+        verdictCard.classList.toggle('highlighted-us', market === 'us');
+        verdictCard.classList.toggle('highlighted-de', market === 'de');
+      }
+      if (verdictNote) {
+        if (market === 'us') {
+          verdictNote.innerHTML = `<strong>United States Benchmark:</strong> High prior familiarity (4.20/7.00) and lower Uncertainty Avoidance (46) allow Standardised empirical mileage claims (Ad A) to achieve peak Trust (6.25) and Adoption Intention (6.75).`;
+        } else if (market === 'de') {
+          verdictNote.innerHTML = `<strong>Germany Entry Priority:</strong> Lower familiarity (3.38) and high Uncertainty Avoidance (65) penalise Ad A (Trust 4.34). Localising to TÜV/Allianz proof (Ad B) lifts Trust to 5.00, while municipal pilots and GDPR transparency address adoption barriers.`;
+        } else {
+          verdictNote.innerHTML = `<strong>Executive Takeaway:</strong> US empirical mileage copy (Ad A) underperforms in Germany (Trust 4.34 vs. 6.25 in US, <em>p</em> = 0.0055). Switching to institutional TÜV/Allianz proof (Ad B) closes the cross-market trust gap (5.00 vs. 4.95, <em>p</em> = 0.9996).`;
+        }
+      }
+
+      // Highlight macro table column
+      const macroRows = document.querySelectorAll('#macro-table tbody tr');
+      macroRows.forEach(function(row) {
+        row.classList.toggle('us-col-active', market === 'us');
+        row.classList.toggle('de-col-active', market === 'de');
+      });
+
+      // Highlight series in Chart.js charts
+      const data1 = getToken('--data-1');
+      const data2 = getToken('--data-2');
+      const dataContext = getToken('--data-context');
+
+      if (crossoverChart) {
+        const ds0 = crossoverChart.data.datasets[0];
+        const ds1 = crossoverChart.data.datasets[1];
+        if (market === 'us') {
+          ds0.borderColor = data1; ds0.backgroundColor = data1; ds0.borderWidth = 4;
+          ds1.borderColor = dataContext; ds1.backgroundColor = dataContext; ds1.borderWidth = 1.5;
+        } else if (market === 'de') {
+          ds0.borderColor = dataContext; ds0.backgroundColor = dataContext; ds0.borderWidth = 1.5;
+          ds1.borderColor = data2; ds1.backgroundColor = data2; ds1.borderWidth = 4;
+        } else {
+          ds0.borderColor = data1; ds0.backgroundColor = data1; ds0.borderWidth = 3;
+          ds1.borderColor = data2; ds1.backgroundColor = data2; ds1.borderWidth = 3;
+        }
+        crossoverChart.update();
+      }
+
+      if (macroChart) {
+        const m0 = macroChart.data.datasets[0];
+        const m1 = macroChart.data.datasets[1];
+        if (market === 'us') {
+          m0.backgroundColor = data1;
+          m1.backgroundColor = dataContext;
+        } else if (market === 'de') {
+          m0.backgroundColor = dataContext;
+          m1.backgroundColor = data2;
+        } else {
+          m0.backgroundColor = data1;
+          m1.backgroundColor = data2;
+        }
+        macroChart.update();
+      }
+    }
+
+    function setExperimentMetric(metric) {
+      currentMetric = metric;
+      const btnTrust = document.getElementById('btn-metric-trust');
+      const btnAdopt = document.getElementById('btn-metric-adopt');
+      if (btnTrust) btnTrust.classList.toggle('active', metric === 'trust');
+      if (btnAdopt) btnAdopt.classList.toggle('active', metric === 'adopt');
+
+      const cfg = EXPERIMENT_DATA[metric];
+      if (!cfg) return;
+
+      const titleEl = document.getElementById('crossover-chart-title');
+      const subEl = document.getElementById('crossover-chart-sub');
+      if (titleEl) titleEl.textContent = cfg.title;
+      if (subEl) subEl.textContent = cfg.subtitle;
+
+      if (crossoverChart) {
+        crossoverChart.data.datasets[0].data = cfg.us;
+        crossoverChart.data.datasets[1].data = cfg.de;
+        crossoverChart.update();
+      }
+
+      const strip = document.getElementById('tukey-strip');
+      if (strip) {
+        strip.innerHTML = cfg.tukey.map(function(item) {
+          return `<div class="tukey-cell"><span class="mono-label">${item.label}</span><span class="tukey-val">${item.val}</span></div>`;
+        }).join('');
+      }
+    }
+
+    function selectStimulus(cond) {
+      const cardA = document.getElementById('stim-card-a');
+      const cardB = document.getElementById('stim-card-b');
+      if (cardA) cardA.classList.toggle('selected', cond === 'A');
+      if (cardB) cardB.classList.toggle('selected', cond === 'B');
+
+      const detailEl = document.getElementById('stimulus-detail-text');
+      if (detailEl && STIMULUS_NOTES[cond]) {
+        detailEl.innerHTML = STIMULUS_NOTES[cond];
+      }
+    }
+
+    function selectBridgeTheme(idx) {
+      const theme = BRIDGE_THEMES[idx];
+      if (!theme) return;
+
+      for (let i = 0; i < BRIDGE_THEMES.length; i++) {
+        const btn = document.getElementById(`qual-btn-${i}`);
+        if (btn) btn.classList.toggle('active', i === idx);
+      }
+
+      const setTxt = function(id, val) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+      setTxt('bridge-pill', theme.pill);
+      setTxt('bridge-qids', theme.qids);
+      setTxt('bridge-title', theme.title);
+      setTxt('bridge-desc', theme.desc);
+      setTxt('bridge-source', theme.source);
+      setTxt('bridge-format', theme.format);
+      setTxt('bridge-role', theme.role);
+      setTxt('bridge-finding', theme.finding);
+
+      const funnelSteps = document.querySelectorAll('#funnel-strip .funnel-step');
+      funnelSteps.forEach(function(step, sIdx) {
+        step.classList.toggle('active', theme.funnelActive.indexOf(sIdx) !== -1);
+      });
+    }
+
+    function filterStrategyMatrix(mode) {
+      const pAll = document.getElementById('filter-all');
+      const pStd = document.getElementById('filter-standard');
+      const pLoc = document.getElementById('filter-local');
+      if (pAll) pAll.classList.toggle('active', mode === 'all');
+      if (pStd) pStd.classList.toggle('active', mode === 'standard');
+      if (pLoc) pLoc.classList.toggle('active', mode === 'local');
+
+      const rows = document.querySelectorAll('#strategy-tbody tr');
+      rows.forEach(function(row) {
+        const rowMode = row.getAttribute('data-mode');
+        const show = (mode === 'all') || (rowMode === mode);
+        row.style.display = show ? '' : 'none';
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      initCharts();
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    });
+  </script>
+ 
+</body></html>
