@@ -997,17 +997,17 @@
         <span>02 · Adoption Intention</span> <span class="stat-badge">p = 0.0213 *</span>
        </div>
        <div class="kpi-values">
-        <span class="kpi-number">5.36 vs. 4.53</span> <span class="kpi-unit">/ 7.00 scale</span>
+        <span class="kpi-number">5.51 vs. 4.55</span> <span class="kpi-unit">/ 7.00 scale</span>
        </div>
        <div class="kpi-compare">
         <div class="market-metric-block" data-market="us">
-         <span class="market-tag us">US Mean</span> <strong>5.36 / 7.00</strong> <span class="kpi-context">Ad A: 6.75 · Ad B: 5.06</span>
+         <span class="market-tag us">US Mean</span> <strong>5.51 / 7.00</strong> <span class="kpi-context">Ad A: 6.75 · Ad B: 5.06</span>
         </div>
         <div class="market-metric-block" data-market="de">
-         <span class="market-tag de">Germany Mean</span> <strong>4.53 / 7.00</strong> <span class="kpi-context">Ad A: 4.67 · Ad B: 4.39</span>
+         <span class="market-tag de">Germany Mean</span> <strong>4.55 / 7.00</strong> <span class="kpi-context">Ad A: 4.67 · Ad B: 4.39</span>
         </div>
        </div>
-       <p class="kpi-context">Country main effect F(1, 25) = 6.038; baseline German propensity to book is significantly lower (−0.83).</p>
+       <p class="kpi-context">Country main effect F(1, 25) = 6.038; baseline German propensity to book is significantly lower (−0.96).</p>
       </article>
       <!-- KPI 3: Prior Brand Familiarity -->
       <article class="figure-card kpi-card" id="kpi-familiarity">
@@ -1402,13 +1402,13 @@
       },
       adopt: {
         title: `Mean Adoption Intention by Ad Appeal & Market (1–7 Scale)`,
-        subtitle: `2×2 Factorial ANOVA: Country Main Effect F(1, 25) = 6.038, p = 0.0213* (US 5.36 vs. DE 4.53)`,
+        subtitle: `2×2 Factorial ANOVA: Country Main Effect F(1, 25) = 6.038, p = 0.0213* (US 5.51 vs. DE 4.55)`,
         yMin: 3.5,
         yMax: 7.0,
         us: [6.75, 5.06],
         de: [4.67, 4.39],
         tukey: [
-          { label: `Country Main Effect`, val: `US 5.36 vs. DE 4.53 (p = 0.0213*)` },
+          { label: `Country Main Effect`, val: `US 5.51 vs. DE 4.55 (p = 0.0213*)` },
           { label: `US Ad A vs. Ad B`, val: `6.75 vs. 5.06 (−1.69 gap)` },
           { label: `Germany Ad A vs. Ad B`, val: `4.67 vs. 4.39 (−0.28 gap)` }
         ]
@@ -1462,7 +1462,7 @@
         source: `Venkatesh, Thong & Xu (2012) UTAUT2; Discrete Choice Framing`,
         format: `5-Point Discrete Fare Trade-off + 3-Item 7-Point Likert`,
         role: `Primary behavioural DV (Adopt_Score) & fare elasticity check`,
-        finding: `Germany Adoption Intention lags US (4.53 vs. 5.36, p = 0.0213)`,
+        finding: `Germany Adoption Intention lags US (4.55 vs. 5.51, p = 0.0213)`,
         funnelActive: [1, 4, 6]
       }
     ];
@@ -1623,7 +1623,7 @@
                     const idx = ctx.dataIndex;
                     const rawMap = [
                       [`4.20 / 7.00`, `3.38 / 7.00`],
-                      [`5.36 / 7.00`, `4.53 / 7.00`],
+                      [`5.51 / 7.00`, `4.55 / 7.00`],
                       [`46 / 100`, `65 / 100`],
                       [`US$90,026.5`, `US$60,496.4`]
                     ];
